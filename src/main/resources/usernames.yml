@@ -1,0 +1,12 @@
+# ============================================================
+# ReversSecurity - Cache de UUID -> ultimo nombre conocido
+# ============================================================
+#
+# Este archivo es gestionado automaticamente por el plugin.
+# No se recomienda editar manualmente mientras el servidor esta en linea.
+#
+# Formato:
+# users:
+#   <uuid>: "<nombre>"
+
+users: {}

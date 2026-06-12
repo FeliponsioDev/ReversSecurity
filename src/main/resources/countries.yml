@@ -1,0 +1,21 @@
+# ============================================================
+# ReversSecurity - Control de acceso por pais (Geo-IP)
+# ============================================================
+#
+# Usa codigos ISO 3166-1 alpha-2 en MAYUSCULAS.
+# Ejemplos: ES, MX, AR, US, BR
+
+# Si es true, SOLO los paises en whitelist podran entrar.
+# Si es false, se permitiran todos excepto los de blacklist.
+use-whitelist: false
+
+# Lista de paises permitidos (solo usada cuando use-whitelist=true).
+whitelist:
+  - ES # España
+  - MX # Mexico
+  - AR # Argentina
+
+# Lista de paises bloqueados (usada cuando use-whitelist=false).
+blacklist:
+  - RU # Rusia
+  - KP # Corea del Norte

@@ -1,0 +1,116 @@
+name: ReversSecurity
+version: 1.20.0
+main: com.revers.security.ReversSecurity
+api-version: "1.20"
+author: FeliponsioDev
+description: Plugin de seguridad y moderación para Paper/Spigot
+
+commands:
+  ss:
+    description: Envía un SOS urgente a todo el staff.
+    usage: /ss <razón>
+    aliases: [sos]
+    permission: revers.staff
+  report:
+    description: Reporta un jugador al staff.
+    usage: /report <jugador> <razón>
+    permission: revers.report
+  alts:
+    description: Muestra cuentas alternativas de un jugador.
+    usage: /alts <jugador>
+    permission: revers.staff
+  history:
+    description: Muestra historial de sanciones y notas de un jugador.
+    usage: /history <jugador>
+    permission: revers.staff
+  staffchat:
+    description: Envía un mensaje al chat de staff.
+    usage: /staffchat <mensaje> | /staffchat toggle
+    aliases: [sc]
+    permission: revers.staff
+  staff:
+    description: Activa o desactiva modo staff.
+    usage: /staff [help]
+    permission: revers.staff
+  vanish:
+    description: Activa o desactiva invisibilidad.
+    usage: /vanish
+    permission: revers.vanish
+  ban:
+    description: Banea un jugador.
+    usage: /ban <jugador> <razon>
+    permission: revers.admin
+  mute:
+    description: Silencia un jugador.
+    usage: /mute <jugador> <minutos> <razon>
+    permission: revers.staff
+  kick:
+    description: Expulsa un jugador.
+    usage: /kick <jugador> <razon>
+    permission: revers.staff
+  freeze:
+    description: Congela un jugador.
+    usage: /freeze <jugador> <razon>
+    permission: revers.staff
+  warn:
+    description: Advierte a un jugador.
+    usage: /warn <jugador> <razon>
+    permission: revers.staff
+  warnings:
+    description: Muestra historial de advertencias.
+    usage: /warnings <jugador>
+    permission: revers.staff
+  unwarn:
+    description: Remueve una advertencia.
+    usage: /unwarn <jugador> [ID/última]
+    permission: revers.admin
+  unmute:
+    description: Desmutea un jugador.
+    usage: /unmute <jugador>
+    permission: revers.staff
+  tempban:
+    description: Banea temporalmente un jugador.
+    usage: /tempban <jugador> <minutos> <razon>
+    aliases: [tban]
+    permission: revers.admin
+  unban:
+    description: Desbanea un jugador.
+    usage: /unban <jugador>
+    permission: revers.admin
+  clearchat:
+    description: Limpia el chat del servidor.
+    usage: /clearchat
+    aliases: [cc]
+    permission: revers.staff
+  note:
+    description: Agrega una nota a un jugador.
+    usage: /note <jugador> <texto>
+    permission: revers.staff
+  whois:
+    description: Muestra información detallada de un jugador.
+    usage: /whois <jugador>
+    permission: revers.staff
+  revers:
+    description: Comando principal de administración.
+    usage: /revers reload
+    permission: revers.admin
+
+permissions:
+  revers.report:
+    description: Permite usar /report.
+    default: true
+  revers.admin:
+    description: Permisos administrativos totales.
+    default: op
+    children:
+      revers.staff: true
+      revers.vanish: true
+  revers.staff:
+    description: Permisos de moderación y staff mode.
+    default: op
+  revers.vanish:
+    description: Permisos de invisibilidad.
+    default: op
+  revers.bypass.anticheat:
+    description: Bypass de detecciones anti-cheat.
+    default: false

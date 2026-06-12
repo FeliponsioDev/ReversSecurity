@@ -1,0 +1,279 @@
+# ╔═══════════════════════════════════════════════════════════╗
+# ║                                                           ║
+# ║               ReversSecurity Config                       ║
+# ║                                                           ║
+# ╚═══════════════════════════════════════════════════════════╝
+# Versión: 1.0.0
+# Autor: Feliponsio x Revers Studios
+
+
+# Ajustes globales del plugin.
+settings:
+  # Prefijo global usado en mensajes con el placeholder {prefix}.
+  prefix: "&8[&5Revers&dSecurity&8] "
+  # Idioma base del plugin (informativo para futuros packs de idioma).
+  language: "es_ES"
+
+# Nombre del servidor usado en mensajes de ban/kick.
+server:
+  name: "ReversSecurity"
+
+# Configuración de base de datos.
+database:
+  # Motor de base de datos: sqlite o mysql.
+  type: "sqlite"
+
+  sqlite:
+    # Archivo SQLite dentro de la carpeta del plugin (solo si type=sqlite).
+    file: "reverssecurity.db"
+
+  mysql:
+    # Host del servidor MySQL/MariaDB (solo si type=mysql).
+    host: "127.0.0.1"
+    # Puerto del servidor MySQL/MariaDB.
+    port: 3306
+    # Nombre de la base de datos.
+    database: "reverssecurity"
+    # Usuario con permisos en la base de datos.
+    username: "root"
+    # Contraseña del usuario de la base de datos.
+    password: "change-me"
+    # Habilita SSL en la conexión JDBC.
+    use-ssl: false
+
+  pool:
+    # Tamaño máximo del pool de conexiones (solo MySQL).
+    max-pool-size: 10
+    # Timeout de conexión en milisegundos.
+    connection-timeout-ms: 5000
+
+# Canales de Discord para alertas por módulo.
+discord:
+  anticheat:
+    # Activa o desactiva envío de alertas anti-cheat.
+    enabled: true
+    # URL del webhook de Discord para anti-cheat.
+    webhook-url: ""
+    # Nombre visual del bot en Discord.
+    username: "ReversSecurity • AntiCheat"
+    # Avatar del bot en Discord (URL pública).
+    avatar-url: ""
+    # Título por defecto del embed.
+    embed-title: "Alerta AntiCheat"
+    # Color del embed (Hex #RRGGBB o decimal).
+    embed-color: "#8F45FF"
+
+  ore-alerts:
+    # Activa o desactiva envío de alertas de Ore Alert.
+    enabled: true
+    # URL del webhook de Discord para Ore Alert.
+    webhook-url: ""
+    # Nombre visual del bot en Discord.
+    username: "ReversSecurity • OreAlert"
+    # Avatar del bot en Discord (URL pública).
+    avatar-url: ""
+    # Título por defecto del embed.
+    embed-title: "Alerta Ore Alert"
+    # Color del embed (Hex #RRGGBB o decimal).
+    embed-color: "#B26CFF"
+
+  staff-actions:
+    # Activa o desactiva envío de acciones de staff.
+    enabled: false
+    # URL del webhook de Discord para acciones de staff.
+    webhook-url: ""
+    # Nombre visual del bot en Discord.
+    username: "ReversSecurity • Staff"
+    # Avatar del bot en Discord (URL pública).
+    avatar-url: ""
+    # Título por defecto del embed.
+    embed-title: "Acción de Staff"
+    # Color del embed (Hex #RRGGBB o decimal).
+    embed-color: "#6A3FA0"
+
+  report:
+    # Activa o desactiva envío de reportes de jugadores a Discord.
+    enabled: true
+    # URL del webhook de Discord para reportes.
+    webhook-url: ""
+    # Nombre visual del bot en Discord.
+    username: "ReversSecurity • Reportes"
+    # Avatar del bot en Discord (URL pública).
+    avatar-url: ""
+    # Título por defecto del embed.
+    embed-title: "Reporte de Jugador"
+    # Color del embed (Hex #RRGGBB o decimal).
+    embed-color: "#FF4500"
+
+  staff-sos:
+    # Activa o desactiva envío de SOS de staff a Discord.
+    enabled: true
+    # URL del webhook de Discord para SOS.
+    webhook-url: ""
+    # Nombre visual del bot en Discord.
+    username: "ReversSecurity • SOS"
+    # Avatar del bot en Discord (URL pública).
+    avatar-url: ""
+    # Título por defecto del embed.
+    embed-title: "🚨 SOS URGENTE"
+    # Color del embed (Hex #RRGGBB o decimal).
+    embed-color: "#FF0000"
+
+# Control modular del comportamiento del plugin.
+modules:
+  security:
+    # Habilita módulo de seguridad.
+    enabled: true
+    geoip:
+      # Habilita validación Geo-IP y detección de VPN/Proxy.
+      enabled: true
+      # Bloquea conexiones si se detecta VPN/Proxy.
+      block-vpn: true
+      # Bloquea al jugador si la API Geo-IP falla.
+      block-on-failure: false
+
+  anti-cheat:
+    # Habilita módulo preventivo anti-cheat.
+    enabled: true
+    checks:
+      # Detecta velocidad anómala.
+      speed: true
+      # Detecta vuelo no autorizado.
+      fly: true
+      # Detecta distancia de golpe superior al límite.
+      reach: true
+      # Detecta patrones de ataque automáticos (Killaura).
+      killaura: true
+      # Detecta caída sin recibir daño.
+      nofall: true
+      # Detecta colocación rápida de bloques (Scaffold).
+      scaffold: true
+      # Detecta construcción vertical rápida (Tower).
+      tower: true
+    # Umbrales de detección (ajustables según necesidades)
+    thresholds:
+      # Distancia máxima de golpe en bloques
+      max-reach: 3.5
+      # Velocidad horizontal máxima por tick
+      max-speed: 0.45
+      # Velocidad vertical máxima
+      max-vertical-speed: 0.5
+      # Clicks por segundo máximos
+      max-cps: 20
+      # Cambio de ángulo máximo en grados
+      max-angle-change: 90.0
+      # Bloques máximos colocados por segundo (Scaffold, 0 = desactivado)
+      max-blocks-per-second: 15
+      # Bloques máximos en construcción vertical antes de alertar (Tower, 0 = desactivado)
+      max-tower-blocks: 5
+    # Ajustes globales de alertas anti-cheat
+    alerts:
+      # Cooldown entre alertas del mismo tipo para un jugador (milisegundos).
+      cooldown-ms: 5000
+      # Tiempo en segundos para que las violaciones decaigan (0 = nunca).
+      violation-decay-seconds: 30
+    # Mundos donde no se aplican los checks anti-cheat.
+    check-world-blacklist: []
+    # Jugadores excluidos de los checks anti-cheat (por nombre exacto).
+    check-player-whitelist: []
+    # Configuración de AutoBan por violaciones de anti-cheat
+    auto-ban:
+      # Número de violaciones para activar auto-ban (0 = desactivado para ese check)
+      speed: 0
+      fly: 5
+      reach: 0
+      killaura: 3
+      nofall: 0
+      scaffold: 10
+      tower: 5
+
+  warnings:
+    # Habilita sistema de advertencias progresivas.
+    enabled: true
+    # Número de advertencias para activar sanción automática.
+    threshold: 3
+    # Días para expirar advertencias automáticamente.
+    expiration-days: 7
+    # Duración del mute automático en minutos.
+    mute-duration-minutes: 30
+
+  ore-alert:
+    # Habilita módulo de detección de minado sospechoso (X-Ray).
+    enabled: true
+    # Ventana de tiempo para conteo de minerales (minutos).
+    window-minutes: 5
+    # Mundos excluidos de la detección de ore-alert.
+    excluded-worlds: []
+    tracked-ores:
+      # Formato: MATERIAL: umbral. Si se supera dentro de la ventana, alerta.
+      DIAMOND_ORE: 5
+      DEEPSLATE_DIAMOND_ORE: 5
+      GOLD_ORE: 12
+      DEEPSLATE_GOLD_ORE: 12
+      EMERALD_ORE: 3
+      DEEPSLATE_EMERALD_ORE: 3
+      ANCIENT_DEBRIS: 2
+
+  staff-mode:
+    # Habilita o deshabilita el modo staff.
+    enabled: true
+    # Activa social spy automáticamente al entrar en staff mode.
+    enable-social-spy-by-default: true
+    # Activa vanish automáticamente al entrar en staff mode.
+    enable-auto-vanish: true
+
+  vanish:
+    # Habilita o deshabilita el módulo de vanish.
+    enabled: true
+    # Aplica efecto de invisibilidad al desaparecer.
+    effect-enabled: true
+    # Muestra en el tab list aunque esté vanished (false = oculto).
+    show-in-tab: true
+
+  moderation:
+    # Habilita o deshabilita efectos adicionales al congelar.
+    freeze-effects:
+      # Aplica lentitud al jugador congelado.
+      slowness: true
+      # Aplica ceguera al jugador congelado.
+      blindness: true
+    # Tiempo en segundos para auto-descongelar (0 = desactivado).
+    auto-unfreeze-seconds: 0
+
+  report:
+    # Habilita o deshabilita el sistema de reportes.
+    enabled: true
+    # Cooldown entre reportes en segundos.
+    cooldown-seconds: 60
+    # Longitud máxima de la razón del reporte.
+    max-reason-length: 100
+
+  freeze-gui:
+    # Habilita o deshabilita el GUI de congelación.
+    enabled: true
+
+  staff-sos:
+    # Habilita o deshabilita el sistema de SOS.
+    enabled: true
+    # Cooldown entre SOS en segundos (0 = sin cooldown).
+    cooldown-seconds: 0
+
+  staff-chat:
+    # Habilita o deshabilita el chat de staff.
+    enabled: true
+
+  alts:
+    # Habilita o deshabilita la detección de cuentas alternativas.
+    enabled: true
+    # Máximo de resultados por página en la GUI.
+    max-alts-per-page: 45
+
+  history:
+    # Habilita o deshabilita el sistema de historial.
+    enabled: true
+    # Pestañas a ocultar en la GUI (valores: Bans, Mutes, Kicks, Warns, Notas).
+    hide-tabs: []
+
+  sound-effects:
+    # Habilita o deshabilita los efectos de sonido del plugin.
+    enabled: true

@@ -1,0 +1,288 @@
+general:
+  # [General]
+  no-permission: "{prefix}&c✗ No tienes permisos para hacer eso."
+  player-not-found: "{prefix}&c✗ Jugador no encontrado."
+  invalid-time: "{prefix}&c✗ El tiempo indicado es inválido."
+  reload-success: "{prefix}&a✓ Configuración recargada correctamente por &5{player}&a."
+  usage-revers: "{prefix}&e◆ Uso: &5/revers reload"
+
+staff:
+  # [Staff]
+  staff-mode-enabled: "{prefix}&a✓ Modo staff &5activado&a."
+  staff-mode-disabled: "{prefix}&e◆ Modo staff &7desactivado&e."
+  module-disabled: "{prefix}&c✗ El módulo de StaffMode está desactivado."
+  staff-fake-leave: "&7&o{player} ha abandonado la partida."
+  staff-fake-join: "&7&o{player} se ha unido a la partida."
+  vanish-enabled: "{prefix}&a✓ Modo vanish &5activado&a."
+  vanish-disabled: "{prefix}&e◆ Modo vanish &7desactivado&e."
+  vanish-fake-leave: "&7&o{player} ha abandonado la partida."
+  vanish-fake-join: "&7&o{player} se ha unido a la partida."
+  help-header: "&8&m✦---------------------------------------------✦"
+  help-title: "&5✦ &d&lReversSecurity &8- &7Staff Mode"
+  help-footer: "&8&m✦---------------------------------------------✦"
+  help-staff: "&e/staff &8- &7Activa/desactiva el modo staff"
+  help-vanish: "&e/vanish &8- &7Activa/desactiva la invisibilidad"
+  help-staff-help: "&e/staff help &8- &7Muestra este menú de ayuda"
+  help-tools-title: "&5✦ &dHerramientas del Staff Mode:"
+  help-compass: "&b◆ Brújula &8- &7Teletransporte a donde miras"
+  help-stick: "&a◆ Vara &8- &7Congela/descongela al jugador"
+  help-blazerod: "&e◉ Blaze Rod &8- &7Inspecciona información del jugador"
+  help-book: "&d◆ Libro &8- &7Inspecciona el inventario"
+  help-clock: "&e◆ Reloj &8- &7Lista de staff online"
+  help-netherstar: "&5★ Nether Star &8- &7TP a jugador aleatorio"
+  help-feather: "&b◆ Pluma &8- &7Alternar velocidad de vuelo"
+  help-redstonetorch: "&c◆ Antorcha &8- &7Alternar vanish"
+  freeze-tool-reason: "Freeze por vara de staff"
+  staff-help-line: "&e/clearchat &8- &7Limpia el chat del servidor"
+  staff-help-line2: "&e/sc <mensaje> &8- &7Envía un mensaje al chat de staff"
+
+history:
+  # [History]
+  usage: "{prefix}&dUso: &5/history <jugador>"
+  no-history: "{prefix}&dNo se encontraron registros para &5{player}&d."
+
+alts:
+  # [Alts Detection]
+  usage: "{prefix}&dUso: &5/alts <jugador>"
+  no-player: "{prefix}&dEl jugador no existe o nunca ha entrado."
+  no-alts: "{prefix}&dNo se encontraron cuentas alternativas para &5{player}&d."
+
+staff-sos:
+  # [Staff SOS]
+  usage: "{prefix}&dUso: &5/ss <razón>"
+  sent: "{prefix}&dSOS enviado a todo el staff."
+  cooldown: "{prefix}&dEspera &5{seconds}&d segundos antes de enviar otro SOS."
+  alert-chat: "{prefix}&8[&cSOS&8] &d{player}&8: &7{reason}"
+
+report:
+  # [Report]
+  usage: "{prefix}&e◆ Uso: &5/report <jugador> <razón>"
+  success: "{prefix}&a✓ Reporte enviado. Gracias por ayudar."
+  invalid-target: "{prefix}&c✗ Jugador no encontrado o no válido."
+  self: "{prefix}&c✗ No puedes reportarte a ti mismo."
+  cooldown: "{prefix}&e◆ Espera &5{seconds}&e segundos antes de reportar de nuevo."
+  alert-chat: "{prefix}&8[&eReporte&8] &d{reporter}&8 » &d{target}&8: &7{reason}"
+
+gui:
+  freeze:
+    # [Freeze GUI]
+    title: "&c&l❄ CONGELADO"
+    info-name: "&c&l❄ ESTÁS CONGELADO"
+    info-lore:
+      - "&7"
+      - "&fRazón: &c{reason}"
+      - "&fStaff: &c{staff}"
+      - "&7"
+      - "&8&m-------------------"
+      - "&7"
+      - "&7No puedes moverte ni"
+      - "&7interactuar mientras"
+      - "&7estés congelado."
+      - "&7"
+      - "&cEspera a que un staff"
+      - "&cte descongele."
+
+staff-chat:
+  # [StaffChat]
+  format: "&8[&5Staff&8] &d{player}&8: &7{message}"
+  usage: "{prefix}&e◆ Uso: &5/sc <mensaje> &8| &5/sc toggle"
+  toggle-enabled: "{prefix}&a✓ Chat de staff &5activado&a."
+  toggle-disabled: "{prefix}&e◆ Chat de staff &7desactivado&e."
+
+commands:
+  # [Command usage]
+  ban: "&c◆ Uso: &5/ban <jugador> <razón>"
+  mute: "&c◆ Uso: &5/mute <jugador> <minutos> <razón>"
+  freeze: "&c◆ Uso: &5/freeze <jugador> <razón>"
+  kick: "&c◆ Uso: &5/kick <jugador> <razón>"
+  tempban: "&c◆ Uso: &5/tempban <jugador> <minutos> <razón>"
+  unban: "&c◆ Uso: &5/unban <jugador>"
+  clearchat: "&c◆ Uso: &5/clearchat"
+  note: "&c◆ Uso: &5/note <jugador> <texto>"
+  staff: "&c◆ Este comando solo puede usarlo un jugador."
+  unmute: "&c◆ Uso: &5/unmute <jugador>"
+  whois: "&c◆ Uso: &5/whois <jugador>"
+
+whois:
+  # [Whois]
+  online: "&a&lOnline"
+  offline: "&c&lOffline"
+  header: "&8&m✦---------------------------------------------✦\n&5✦ &dWhois: &f{player} &7({uuid})\n&8&m✦---------------------------------------------✦"
+  status: " &8◆ &7Estado: {status} &8| &7Ping: &e{ping}ms &8| &7Vida: &a{health} &8| &7Comida: &e{food}\n &8◆ &7Modo: &e{gamemode}\n &8◆ &7Mundo: &e{world} &8- &e{coords}"
+  sanctions: " &8◆ &7Sanciones: &cMuted: {muted} &8| &cFrozen: {frozen} &8| &eWarnings: {warnings} &8| &7Total: &f{total}"
+  notes-count: " &8◆ &7Notas: &f{notes}"
+  last-ban: " &8◆ &7Último Ban: &f{reason} &8- &7por {staff} &8[&7{date}&8] &8- {status}"
+  last-mute: " &8◆ &7Último Mute: &f{reason} &8- &7por {staff} &8[&7{date}&8] &8- {status}"
+  footer: "&8&m✦---------------------------------------------✦"
+
+moderation:
+  # [Moderation]
+  ban-success: "{prefix}&a✓ Has baneado a &5{player}&a."
+  tempban-success: "{prefix}&a✓ Has baneado temporalmente a &5{player}&a por &5{minutes}&a minutos."
+  unban-success: "{prefix}&a✓ Has desbaneado a &5{player}&a."
+  unban-error: "{prefix}&c✗ No se pudo desbanear a &5{player}&c."
+  mute-success: "{prefix}&a✓ Has muteado a &5{player}&a."
+  kick-success: "{prefix}&a✓ Has expulsado a &5{player}&a."
+  freeze-enabled: "{prefix}&a✓ Has congelado a &5{player}&a."
+  freeze-disabled: "{prefix}&a✓ Has descongelado a &5{player}&a."
+  you-frozen: "{prefix}&c❄ Estás congelado. No puedes moverte."
+  you-unfrozen: "{prefix}&a✓ Ya no estás congelado."
+  you-muted: "{prefix}&c✗ Estás muteado y no puedes hablar."
+  auto-muted-join: "{prefix}&c✗ Has sido muteado automáticamente al conectarte (&e{count}/{threshold}&c advertencias activas)."
+  unmute-success: "{prefix}&a✓ Has desmuteado a &5{player}&a."
+  unmute-not-muted: "{prefix}&e◆ El jugador &5{player}&e no está muteado."
+  unmute-received: "{prefix}&a✓ Has sido desmuteado."
+  unmute-expired: "{prefix}&a✓ Tu mute ha expirado."
+  clearchat-broadcast: "{prefix}&e◆ Chat limpiado por &5{player}&e."
+  note-success: "{prefix}&a✓ Nota agregada a &5{player}&a."
+  staff-alert-join: "{prefix}&c⚠ &5{player} &ctiene sanciones activas &8| &cMuted: {muted} &8| &cFrozen: {frozen} &8| &6Warns: {warnings}"
+  screen-ban: |
+    \n
+    &c&l             ✗ HAS SIDO BANEADO ✗
+    &8&m✦---------------------------------------------✦
+    \n
+    &6&l{server}
+    \n
+    &eDetalles del baneo:
+    &fJugador: &c{player}
+    &fBaneado por: &c{staff}
+    &fRazón: &c{reason}
+    &fFecha: &c{date}
+    &fDuración: &c{expires}
+    \n
+    &8&m✦---------------------------------------------✦
+    &e¿Necesitas ayuda?
+    &b» &fDiscord: &7discord.example.com
+    &b» &fTienda: &7tienda.example.com
+    &8&m✦---------------------------------------------✦
+  screen-tempban: |
+    \n
+    &c&l             ✗ HAS SIDO BANEADO ✗
+    &8&m✦---------------------------------------------✦
+    \n
+    &6&l{server}
+    \n
+    &eDetalles del baneo temporal:
+    &fJugador: &c{player}
+    &fBaneado por: &c{staff}
+    &fRazón: &c{reason}
+    &fFecha: &c{date}
+    &fDuración: &c{expires}
+    \n
+    &8&m✦---------------------------------------------✦
+    &e¿Necesitas ayuda?
+    &b» &fDiscord: &7discord.example.com
+    &b» &fTienda: &7tienda.example.com
+    &8&m✦---------------------------------------------✦
+  screen-kick: |
+    \n
+    &e&l             ◆ HAS SIDO EXPULSADO ◆
+    &8&m✦---------------------------------------------✦
+    \n
+    &6&l{server}
+    \n
+    &eDetalles de la expulsión:
+    &fJugador: &e{player}
+    &fExpulsado por: &e{staff}
+    &fRazón: &e{reason}
+    &fFecha: &e{date}
+    \n
+    &8&m✦---------------------------------------------✦
+    &e¿Necesitas ayuda?
+    &b» &fDiscord: &7discord.example.com
+    &b» &fTienda: &7tienda.example.com
+    &8&m✦---------------------------------------------✦
+  freeze-title: "&c&l❄ HAS SIDO CONGELADO"
+  freeze-subtitle: "&fRazón: {reason}"
+  mute-title: "&c&l✖ HAS SIDO MUTEADO"
+  mute-subtitle: "&fRazón: {reason}"
+
+warnings:
+  # [Warnings]
+  warn-success: "{prefix}&a✓ Has advertido a &5{player}&a. Razón: &e{reason}"
+  warn-received: "{prefix}&e⚠ Has recibido una advertencia de &5{staff}&e. Razón: &f{reason}"
+  warn-error: "{prefix}&c✗ Error al agregar la advertencia."
+  warn-usage: "{prefix}&e◆ Uso: &5/warn <jugador> <razón>"
+  warnings-usage: "{prefix}&e◆ Uso: &5/warnings <jugador>"
+  unwarn-usage: "{prefix}&e◆ Uso: &5/unwarn <jugador> [ID/última]"
+  no-warnings: "{prefix}&e◆ El jugador &5{player}&e no tiene advertencias."
+  header: "&8&m✦---------------------------------------------✦\n&6&l⚠ Advertencias de {player} ({count})\n&8&m✦---------------------------------------------✦"
+  format: "&7#{id} &8- &f{staff} &8» &7{reason} &8[&e{date}&8] &8- {status}"
+  footer: "&8&m✦---------------------------------------------✦\n&7Activas: &e{active} &8/ &7Total: &e{total}"
+  auto-mute: "{prefix}&c⚠ ¡Alerta! &5{player}&c ha alcanzado &e{count}&c advertencias y ha sido muteado automáticamente."
+  threshold-reached: "{prefix}&c⚠ ¡El jugador &5{player}&c ha alcanzado el límite de advertencias (&e{count}&c)!"
+  unwarn-success-id: "{prefix}&a✓ Has removido la advertencia &5#{id}&a."
+  unwarn-success-last: "{prefix}&a✓ Has removido la última advertencia de &5{player}&a."
+  unwarn-not-found: "{prefix}&c✗ No se encontró la advertencia con ID &5#{id}&c."
+  no-warnings-to-remove: "{prefix}&e◆ El jugador &5{player}&e no tiene advertencias activas para remover."
+  unwarn-received: "{prefix}&a✓ El staff &5{staff}&a ha removido tu advertencia &5#{id}&a."
+  unwarn-received-last: "{prefix}&a✓ El staff &5{staff}&a ha removido tu última advertencia."
+  invalid-id: "{prefix}&e◆ ID inválido. Usa un número o 'última'."
+
+security:
+  # [Security]
+  geoip-unavailable: "{prefix}&c✗ No se pudo validar tu conexión. Inténtalo más tarde."
+  country-blocked: "{prefix}&c✗ Tu país no está permitido en este servidor."
+  vpn-blocked: "{prefix}&c✗ No se permiten conexiones VPN o Proxy."
+
+auto-ban:
+  # [AutoBan]
+  broadcast: "{prefix}&c&l⚠ AutoBan &8» &d{player} &cha sido baneado automáticamente por &5{check}&c."
+  alert-staff: "{prefix}&8[&cAutoBan&8] &d{player} &cbaneado por &5{check}&c."
+  kick-message: "&c&l⚠ HAS SIDO BANEADO\n&7Razón: {check}"
+
+anti-cheat:
+  # [AntiCheat]
+  alert-chat: "{prefix}&8[&dAntiCheat&8] &5{check}&8: &d{details}"
+  ore-alert-chat: "{prefix}&8[&dOreAlert&8] &dEl jugador &5{player} &dha minado &5{amount} &dde &5{ore} &den &5{time}&d!"
+
+social-spy:
+  # [SocialSpy]
+  format: "&8[&dSpy&8] &7{player}&8: &f{message}"
+
+staff-tools:
+  # [StaffTools]
+  item-names:
+    compass: "&b◆ Teletransporte"
+    blazerod: "&e◉ Inspección"
+    stick: "&c⛏ Vara de Freeze"
+    book: "&d◆ Inventario"
+    clock: "&e◆ Staff List"
+    netherstar: "&5★ Random TP"
+    feather: "&b◆ Fly Speed"
+    redstonetorch: "&c◆ Vanish Toggle"
+  inspect-inventory: "&d◆ Inspeccionando inventario de &f{player}"
+  inspect-info: "&e◆ Inspección de &f{player}&e:\n&f❤ Vida: &a{health}&7/&a{maxHealth}\n&f🍖 Comida: &a{food}&7/&a20\n&f⚡ Ping: &a{ping}ms\n&f🎮 Modo: &a{gamemode}\n&f🌍 Mundo: &a{world}\n&f📍 Coordenadas: &a{coords}"
+  teleport-player: "&b◆ Te has teletransportado a &f{player}"
+  teleport-location: "&b◆ Te has teletransportado a donde estabas mirando."
+  no-players: "&c✗ No hay otros jugadores conectados."
+  staff-list: "{prefix}&e◆ Staff online ({count}): &f{list}"
+  random-tp: "&b◆ Teletransportado a &f{player}"
+  fly-speed-fast: "&b◆ Fly Speed &aRápida"
+  fly-speed-normal: "&b◆ Fly Speed &7Normal"
+  vanish-toggled-on: "{prefix}&a✓ Vanish &5activado"
+  vanish-toggled-off: "{prefix}&e◆ Vanish &7desactivado"
+
+# Plantillas dinámicas para embeds de Discord.
+discord:
+  embeds:
+    anticheat:
+      title: "{check} detectado"
+      description: "&dJugador: &5{details}"
+      footer: "&8ReversSecurity • {time}"
+    ore-alerts:
+      title: "Ore Alert: {player}"
+      description: "&d{player} minó &5{amount} &dde &5{ore}&d en &5{time}&d."
+      footer: "&8Sistema X-Ray Preventivo"
+    staff-actions:
+      title: "&8⚒ {action}"
+      description: "**Staff:** {staff}\n**Acción:** {action}\n**Target:** {target}\n**Razón:** {reason}"
+      footer: "&8ReversSecurity Moderación • {time}"
+    report:
+      title: "Reporte: {target}"
+      description: "&dReportado por: &5{reporter}&d\nRazón: &f{reason}"
+      footer: "&8ReversSecurity • {time}"
+    staff-sos:
+      title: "🚨 SOS URGENTE: {player}"
+      description: "&dStaff: &5{player}&d\nRazón: &f{reason}"
+      footer: "&8ReversSecurity SOS • {time}"

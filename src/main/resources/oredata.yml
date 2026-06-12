@@ -1,0 +1,15 @@
+# ============================================================
+# ReversSecurity - Cache de Menas -> Persistencia Anti X-Ray
+# ============================================================
+#
+# Este archivo es gestionado automaticamente por el plugin.
+# Se utiliza para registrar la ubicación de las menas colocadas
+# por jugadores para evitar falsas alertas en el modulo Ore-Alert.
+#
+# No se recomienda editar manualmente mientras el servidor esta en linea.
+#
+# Formato:
+# placed-ores:
+#   - "mundo,x,y,z"
+
+placed-ores: []
